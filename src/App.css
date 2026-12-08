@@ -1,16 +1,20 @@
-#root {
-  max-width: 1280px;
+.app {
+  max-width: 720px;
   margin: 0 auto;
-  padding: 2rem;
-  /* text-align: center; */
-  /* https://coolors.co/9899a6-312f2f-2b59c3-edb458-f61067 */
-  --primary-color: #EDB458;
-  --gray-color: #9899A6;
-  --red-color: #F61067;
-  --black-color: #312F2F;
-  
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
-body {
-  
-  background-color: #312F2F;
+
+.appHeader {
+  text-align: center;
+}
+.appHeader h1 {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  color: var(--primary-color);
+}
+.counter {
+  margin: 0.4em 0 0;
+  color: #d6d6dc;
 }
