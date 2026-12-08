@@ -3,6 +3,12 @@ import PropTypes from 'prop-types';
 import style from './Formulaire.module.css';
 import { nanoid } from 'nanoid';
 
+const PRIORITIES = [
+  { value: 'basse', label: 'Basse' },
+  { value: 'normale', label: 'Normale' },
+  { value: 'urgente', label: 'Urgente' },
+];
+
 function Formulaire({ btnSubmit = 'Ajouter', onSubmit = () => {} }) {
   const inputId = useId();
 
@@ -54,16 +60,24 @@ function Formulaire({ btnSubmit = 'Ajouter', onSubmit = () => {} }) {
           value={todoDescription}
           rows={3}
         ></textarea>
-        <label htmlFor={inputId + '-todoPriority'}>Priorité</label>
-        <select
-          onChange={(e) => setTodoPriority(e.target.value)}
-          id={inputId + '-todoPriority'}
-          value={todoPriority}
-        >
-          <option value='basse'>Basse</option>
-          <option value='normale'>Normale</option>
-          <option value='urgente'>Urgente</option>
-        </select>
+        <fieldset className={style.priorities}>
+          <legend>Priorité</legend>
+          {PRIORITIES.map(({ value, label }) => (
+            <label
+              key={value}
+              className={`${style.priority} ${style[value]}`}
+            >
+              <input
+                type='radio'
+                name={inputId + '-todoPriority'}
+                value={value}
+                checked={todoPriority === value}
+                onChange={(e) => setTodoPriority(e.target.value)}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
         <button className={style.btnSubmit} type='submit'>
           {btnSubmit}
         </button>
