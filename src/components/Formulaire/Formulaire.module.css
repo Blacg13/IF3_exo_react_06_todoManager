@@ -34,6 +34,38 @@
 .form textarea {
   resize: vertical;
 }
+
+/* Liste des priorités : au survol, le texte garde sa couleur
+   et c'est le fond qui change (navigateurs récents, Chrome/Edge 135+). */
+@supports (appearance: base-select) {
+  .form select,
+  .form select::picker(select) {
+    appearance: base-select;
+  }
+  .form select::picker(select) {
+    margin-top: 0.25em;
+    padding: 0.25em 0;
+    border: 2px solid var(--black-color);
+    border-radius: 0.4em;
+    background-color: #fffaf0;
+  }
+  .form select::picker-icon {
+    color: var(--black-color);
+  }
+  .form option {
+    padding: 0.4em 0.7em;
+    color: var(--black-color);
+    background-color: transparent;
+  }
+  .form option:hover,
+  .form option:focus-visible {
+    color: var(--black-color);
+    background-color: var(--primary-color);
+  }
+  .form option:checked {
+    font-weight: 600;
+  }
+}
 .btnSubmit {
   margin-top: 1em;
   align-self: flex-start;
