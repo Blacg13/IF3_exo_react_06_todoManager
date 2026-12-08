@@ -1,68 +1,63 @@
 import { useId, useState } from 'react';
+import PropTypes from 'prop-types';
 import style from './Formulaire.module.css';
 import { nanoid } from 'nanoid';
 
 function Formulaire({ btnSubmit = 'Ajouter', onSubmit = () => {} }) {
   const inputId = useId();
-  // const [todo, setTodo] = useState({
-  //   name: 'to do',
-  //   description: '',
-  //   priority: 'normale',
-  //   completion: false,
-  // });
-  // const handleFormChange = (event) => {
-  //   console.log(handleFormChange);
-  //   const { name, value } = event.target.value;
-  //   setTodo((data) => ({ ...data, [name]: value }));
-  // };
 
-  const [todoTitle, setTodoTitle] = useState('to do');
+  const [todoTitle, setTodoTitle] = useState('');
   const [todoDescription, setTodoDescription] = useState('');
   const [todoPriority, setTodoPriority] = useState('normale');
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    const title = todoTitle.trim();
+    if (!title) return;
     const newTodo = {
       id: nanoid(),
-      title: todoTitle,
-      description: todoDescription,
+      title,
+      description: todoDescription.trim(),
       priority: todoPriority,
-      completion: 'false',
+      completion: false,
     };
     onSubmit(newTodo);
-    console.log('newTodo (formulaire) :', newTodo);
-
     handleReset();
   };
+
   const handleReset = () => {
-    setTodoTitle('to do');
+    setTodoTitle('');
     setTodoDescription('');
     setTodoPriority('normale');
   };
 
   return (
-    <div className={style.divForm}>
-      <h3>Ajouter une nouvelle tâche</h3>
+    <section className={style.divForm} aria-labelledby={inputId + '-heading'}>
+      <h2 id={inputId + '-heading'}>Ajouter une nouvelle tâche</h2>
       <form className={style.form} onSubmit={handleSubmit}>
-        <label htmlFor={inputId + '-todoTitle'}>Nom </label>
+        <label htmlFor={inputId + '-todoTitle'}>Nom</label>
         <input
           onChange={(e) => setTodoTitle(e.target.value)}
           type='text'
           id={inputId + '-todoTitle'}
           value={todoTitle}
+          placeholder='Ex. : faire les courses'
+          maxLength={80}
           required
         />
-        <label htmlFor={inputId + '-todoDescription'}>Description</label>
+        <label htmlFor={inputId + '-todoDescription'}>
+          Description <span className={style.optional}>(facultatif)</span>
+        </label>
         <textarea
           onChange={(e) => setTodoDescription(e.target.value)}
-          name={inputId + '-todoDescription'}
-          optional={'true'}
+          id={inputId + '-todoDescription'}
           value={todoDescription}
+          rows={3}
         ></textarea>
         <label htmlFor={inputId + '-todoPriority'}>Priorité</label>
         <select
           onChange={(e) => setTodoPriority(e.target.value)}
-          name={inputId + '-todoPriority'}
+          id={inputId + '-todoPriority'}
           value={todoPriority}
         >
           <option value='basse'>Basse</option>
@@ -73,8 +68,13 @@ function Formulaire({ btnSubmit = 'Ajouter', onSubmit = () => {} }) {
           {btnSubmit}
         </button>
       </form>
-    </div>
+    </section>
   );
 }
+
+Formulaire.propTypes = {
+  btnSubmit: PropTypes.string,
+  onSubmit: PropTypes.func,
+};
 
 export default Formulaire;
